@@ -4,19 +4,39 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="color-scheme" content="light dark">
         <title>Água Que Não Vemos - Blog</title>
         <style>
             * {
                 box-sizing: border-box;
             }
 
+            :root {
+                --page-background: #121212;
+                --page-text: #e0e0e0;
+                --card-background: #1e1e1e;
+                --muted-text: #aaa;
+                --border: #333;
+                --button-background: #2a2a2a;
+            }
+
             body {
-                background-color: #121212;
-                color: #e0e0e0;
+                background-color: var(--page-background);
+                color: var(--page-text);
                 font-family: Arial, sans-serif;
                 margin: 0;
                 padding: 0;
                 line-height: 1.6;
+                transition: background-color 0.3s ease, color 0.3s ease;
+            }
+
+            body.tema-claro {
+                --page-background: #f4f9fc;
+                --page-text: #1b2b34;
+                --card-background: #ffffff;
+                --muted-text: #647780;
+                --border: #d1e5ec;
+                --button-background: #edf7fb;
             }
 
             header {
@@ -47,12 +67,13 @@
             }
 
             article {
-                background-color: #1e1e1e;
+                background-color: var(--card-background);
                 border: 2px solid deepskyblue;
                 border-radius: 8px;
                 padding: 25px;
                 margin-bottom: 30px;
                 box-shadow: 0 4px 8px rgba(0, 191, 255, 0.1);
+                transition: background-color 0.3s ease;
             }
 
             h2 {
@@ -62,10 +83,10 @@
 
             .author {
                 font-style: italic;
-                color: #aaa;
+                color: var(--muted-text);
                 font-size: 0.9rem;
                 margin-bottom: 15px;
-                border-bottom: 1px solid #333;
+                border-bottom: 1px solid var(--border);
                 padding-bottom: 10px;
             }
 
@@ -81,13 +102,68 @@
                 margin-bottom: 10px;
             }
 
+            .imagem-agua {
+                display: block;
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                margin: 20px auto 10px;
+                border-radius: 12px;
+                border: 2px solid deepskyblue;
+                box-shadow: 0 4px 12px rgba(0, 191, 255, 0.2);
+            }
+
+            .botoes {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 20px;
+            }
+
+            .botao-acao {
+                background-color: var(--button-background);
+                color: var(--page-text);
+                border: 1px solid deepskyblue;
+                border-radius: 999px;
+                padding: 10px 16px;
+                font-size: 0.95rem;
+                cursor: pointer;
+                transition: transform 0.2s ease, background-color 0.2s ease;
+            }
+
+            .controle-tema {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                background-color: #ffffff;
+                color: #07536d;
+                border: 2px solid #07536d;
+                border-radius: 999px;
+                padding: 8px 14px;
+                font-size: 0.95rem;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .botao-acao:hover {
+                background-color: #1f5f7a;
+                transform: translateY(-1px);
+            }
+
             footer {
                 text-align: center;
                 padding: 20px;
-                color: #777;
+                color: var(--muted-text);
                 font-size: 0.9rem;
-                border-top: 1px solid #333;
+                border-top: 1px solid var(--border);
                 margin-top: 40px;
+            }
+
+            @media (max-width: 600px) {
+                .controle-tema {
+                    position: static;
+                    margin-top: 16px;
+                }
             }
         </style>
     </head>
@@ -95,6 +171,9 @@
         <header>
             <h1>Água Que Não Vemos</h1>
             <p>Vou compartilhar sobre a água que não vemos!</p>
+            <button class="controle-tema" id="controle-tema" type="button" aria-label="Alternar tema claro e escuro">
+                ☀️ Modo claro
+            </button>
         </header>
 
         <main>
@@ -105,6 +184,45 @@
                 <p>Bem-vindos! Aqui vou compartilhar um pouco sobre a <strong>água invisível</strong> (também conhecida como água virtual), que é toda a água utilizada na produção de bens, alimentos e serviços que consumimos diariamente.</p>
                 
                 <p>Veja alguns exemplos surpreendentes do consumo indireto de água:</p>
+
+                <svg class="imagem-agua" viewBox="0 0 800 360" role="img" aria-labelledby="titulo-ilustracao descricao-ilustracao">
+                    <title id="titulo-ilustracao">Ilustração da água invisível</title>
+                    <desc id="descricao-ilustracao">Uma gota azul com uma planta ao centro, cercada por ícones de alimentos, café e roupas, mostrando a água usada para produzir o que consumimos.</desc>
+                    <defs>
+                        <linearGradient id="fundo-agua" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#dff8ff"/>
+                            <stop offset="1" stop-color="#8de0f5"/>
+                        </linearGradient>
+                        <linearGradient id="gota-agua" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#00bfff"/>
+                            <stop offset="1" stop-color="#087eaa"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="360" rx="12" fill="url(#fundo-agua)"/>
+                    <circle cx="400" cy="180" r="127" fill="#ffffff" opacity=".55"/>
+                    <path d="M400 75c-29 44-72 89-72 133a72 72 0 0 0 144 0c0-44-43-89-72-133Z" fill="url(#gota-agua)"/>
+                    <path d="M400 226v-57m0 29c-25-3-39-17-40-37 23 0 39 13 40 37Zm0-10c2-20 17-34 40-35-1 20-15 34-40 35Z" fill="none" stroke="#e9fff7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M400 226v13" stroke="#e9fff7" stroke-width="7" stroke-linecap="round"/>
+                    <g fill="#ffffff" stroke="#1683a4" stroke-width="4" stroke-linejoin="round">
+                        <circle cx="170" cy="130" r="46"/>
+                        <circle cx="630" cy="130" r="46"/>
+                        <circle cx="170" cy="260" r="46"/>
+                        <circle cx="630" cy="260" r="46"/>
+                    </g>
+                    <g fill="none" stroke="#1683a4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M170 151v-36m0 17c-15-2-23-11-23-24 14 0 23 9 23 24Zm0-8c1-13 10-22 24-23-1 13-9 22-24 23Z"/>
+                        <path d="M615 110h30l-3 38h-24Zm6 0c0-12 18-12 18 0m-24 7h30"/>
+                        <path d="M150 255c0-12 9-21 20-21s20 9 20 21-9 20-20 20-20-8-20-20Zm20-21v41m-20-20h40"/>
+                        <path d="m612 243 18-8 18 8v29h-36Zm18-8v37m-18-22h36"/>
+                    </g>
+                    <g fill="#07536d" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">
+                        <text x="170" y="195">ALIMENTOS</text>
+                        <text x="630" y="195">CAFÉ</text>
+                        <text x="170" y="325">CULTIVO</text>
+                        <text x="630" y="325">ROUPAS</text>
+                    </g>
+                    <text x="400" y="326" fill="#07536d" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">A ÁGUA QUE EXISTE EM CADA ESCOLHA</text>
+                </svg>
                 
                 <ul>
                     <li><strong>Alimentação:</strong> Para produzir 1 kg de carne bovina, são necessários cerca de 15.000 litros de água (irrigação de pastos, dessedentação do animal e processamento).</li>
@@ -113,7 +231,186 @@
                 </ul>
 
                 <p>Conscientizar-se sobre a água invisível nos ajuda a fazer escolhas de consumo mais sustentáveis e preservar esse recurso tão valioso!</p>
-                <button>❤️<span>0</span></button>
+
+                <div class="botoes">
+                    <button class="botao-acao" type="button">❤️ <span>0</span></button>
+                    <button class="botao-acao" type="button">👍 <span>0</span></button>
+                    <button class="botao-acao" type="button">💬 <span>0</span></button>
+                    <button class="botao-acao" type="button">🔖 <span>0</span></button>
+                </div>
+            </article>
+            <article>
+                <h2>Segundo Post</h2>
+                <p class="author">Por: Maria Ferreira</p>
+
+                <p>A água invisível acompanha um produto desde a matéria-prima até ele chegar às nossas mãos. Ela pode ser usada para irrigar plantações, processar alimentos e fabricar tecidos — etapas que nem sempre percebemos quando fazemos uma compra.</p>
+
+                <p>Veja como a água participa de diferentes etapas de produção:</p>
+
+                <svg class="imagem-agua" viewBox="0 0 800 360" role="img" aria-labelledby="titulo-ilustracao-2 descricao-ilustracao-2">
+                    <title id="titulo-ilustracao-2">O caminho da água invisível até os produtos</title>
+                    <desc id="descricao-ilustracao-2">A chuva irriga uma planta, que segue para a produção e se transforma em produtos, como alimentos e roupas.</desc>
+                    <defs>
+                        <linearGradient id="fundo-agua-2" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#f0fcff"/>
+                            <stop offset="1" stop-color="#b5ecf7"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="360" rx="12" fill="url(#fundo-agua-2)"/>
+                    <path d="M276 173h75m-14-14 14 14-14 14m179-14h75m-14-14 14 14-14 14" fill="none" stroke="#1683a4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g fill="#1683a4">
+                        <path d="M147 81c-11 17-25 31-25 46a25 25 0 0 0 50 0c0-15-14-29-25-46Z"/>
+                        <path d="M183 107c-7 11-16 20-16 29a16 16 0 0 0 32 0c0-9-9-18-16-29Z" opacity=".7"/>
+                    </g>
+                    <g fill="none" stroke="#1683a4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M207 222h53"/>
+                        <path d="M230 220v-66m0 35c-25-1-38-16-37-37 22 0 37 14 37 37Zm0-13c2-22 18-35 39-35-1 20-16 34-39 35Z"/>
+                    </g>
+                    <path d="M205 229h58" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+                    <g fill="#ffffff" stroke="#1683a4" stroke-width="5" stroke-linejoin="round">
+                        <path d="M382 165h64v61h-64z"/>
+                        <path d="M392 165v-25h13v25m31 0v-25h13v25"/>
+                        <path d="m392 140 7-12h14l7 12m2 0 7-12h14l7 12"/>
+                    </g>
+                    <path d="M395 199h38m-38 13h26" stroke="#1683a4" stroke-width="5" stroke-linecap="round"/>
+                    <g fill="#ffffff" stroke="#1683a4" stroke-width="5" stroke-linejoin="round">
+                        <path d="m585 162 25-12 24 12 23-12 25 12-15 23-12-7v56h-43v-56l-12 7Z"/>
+                    </g>
+                    <path d="M629 184c-6 9-13 16-13 23a13 13 0 0 0 26 0c0-7-7-14-13-23Z" fill="#00a8d8"/>
+                    <g fill="#07536d" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">
+                        <text x="230" y="288">CULTIVO</text>
+                        <text x="414" y="288">PRODUÇÃO</text>
+                        <text x="635" y="288">PRODUTOS</text>
+                    </g>
+                    <text x="400" y="330" fill="#07536d" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">A ÁGUA TAMBÉM FAZ PARTE DO QUE CONSUMIMOS</text>
+                </svg>
+
+                <ul>
+                    <li><strong>Algodão:</strong> O cultivo da planta pode depender de água para irrigação; depois, as fibras são transformadas em tecido.</li>
+                    <li><strong>Alimentos:</strong> A água pode ser usada no cultivo, na limpeza e no processamento antes de o alimento chegar à mesa.</li>
+                    <li><strong>Roupas:</strong> A fabricação envolve várias etapas, como produção do tecido, tingimento e acabamento.</li>
+                </ul>
+
+                <p>Comprar apenas o que precisamos, cuidar bem das roupas e evitar o desperdício de alimentos são atitudes que ajudam a reduzir impactos e valorizar a água usada na produção.</p>
+
+                <div class="botoes">
+                    <button class="botao-acao" type="button">❤️ <span>0</span></button>
+                    <button class="botao-acao" type="button">👍 <span>0</span></button>
+                    <button class="botao-acao" type="button">💬 <span>0</span></button>
+                    <button class="botao-acao" type="button">🔖 <span>0</span></button>
+                </div>
+            </article>
+            <article>
+                <h2>Terceiro Post: Pequenas Escolhas, Grandes Economias</h2>
+                <p class="author">Por: Maria Ferreira</p>
+
+                <p>Nem sempre é necessário mudar todos os hábitos para reduzir o consumo de água. Pequenas ações podem diminuir o desperdício direto e também a quantidade de água usada para produzir aquilo que usamos.</p>
+
+                <svg class="imagem-agua" viewBox="0 0 800 360" role="img" aria-labelledby="titulo-ilustracao-3 descricao-ilustracao-3">
+                    <title id="titulo-ilustracao-3">Pequenas atitudes que economizam água</title>
+                    <desc id="descricao-ilustracao-3">Ilustração com uma torneira fechando uma gota, um prato com sobra evitada e uma roupa bem cuidada.</desc>
+                    <defs>
+                        <linearGradient id="fundo-agua-3" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#eafaff"/>
+                            <stop offset="1" stop-color="#b8ebf5"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="360" rx="12" fill="url(#fundo-agua-3)"/>
+                    <g fill="#ffffff" stroke="#1683a4" stroke-width="5" stroke-linejoin="round">
+                        <circle cx="170" cy="165" r="92"/>
+                        <circle cx="400" cy="165" r="92"/>
+                        <circle cx="630" cy="165" r="92"/>
+                    </g>
+                    <g fill="none" stroke="#1683a4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M112 135h54v26h-54Zm54 12h30"/>
+                        <path d="M170 173c-13 20-24 36-24 51a24 24 0 0 0 48 0c0-15-11-31-24-51Z"/>
+                        <path d="M346 145h108v98H346Zm21 98v28m66-28v28m-87-126h108"/>
+                        <path d="M378 176c15-13 29-13 44 0m-44 25c15-13 29-13 44 0"/>
+                        <path d="m586 137 44 27 44-27m-44 27v79m-65-79 21 79h88l21-79"/>
+                    </g>
+                    <g fill="#07536d" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">
+                        <text x="170" y="287">BANHO E TORNEIRA</text>
+                        <text x="400" y="287">APROVEITE A COMIDA</text>
+                        <text x="630" y="287">CUIDE DAS ROUPAS</text>
+                    </g>
+                    <text x="400" y="331" fill="#07536d" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">PEQUENAS ESCOLHAS, GRANDES ECONOMIAS</text>
+                </svg>
+
+                <ul>
+                    <li><strong>Na alimentação:</strong> Planeje as refeições e aproveite integralmente os alimentos para evitar desperdícios.</li>
+                    <li><strong>Na rotina:</strong> Tome banhos mais curtos e feche a torneira ao escovar os dentes ou ensaboar a louça.</li>
+                    <li><strong>Nas compras:</strong> Prefira itens duráveis e compre roupas e objetos somente quando realmente forem necessários.</li>
+                </ul>
+
+                <p>Cada escolha consciente ajuda a preservar rios, reservatórios e comunidades que dependem desse recurso essencial.</p>
+
+                <div class="botoes">
+                    <button class="botao-acao" type="button">❤️ <span>0</span></button>
+                    <button class="botao-acao" type="button">👍 <span>0</span></button>
+                    <button class="botao-acao" type="button">💬 <span>0</span></button>
+                    <button class="botao-acao" type="button">🔖 <span>0</span></button>
+                </div>
+            </article>
+            <article>
+                <h2>Quarto Post: O Ciclo da Água Não Pode Ser Esquecido</h2>
+                <p class="author">Por: Maria Ferreira</p>
+
+                <p>A água passa por um ciclo contínuo: evapora, forma nuvens, volta como chuva e alimenta rios, lagos e aquíferos. Esse processo natural é fundamental para toda a vida no planeta.</p>
+
+                <svg class="imagem-agua" viewBox="0 0 800 360" role="img" aria-labelledby="titulo-ilustracao-4 descricao-ilustracao-4">
+                    <title id="titulo-ilustracao-4">Ciclo da água</title>
+                    <desc id="descricao-ilustracao-4">Ilustração mostra a água evaporando do lago, formando nuvens e voltando em forma de chuva sobre rios e plantas.</desc>
+                    <defs>
+                        <linearGradient id="fundo-agua-4" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#eefcff"/>
+                            <stop offset="1" stop-color="#a8e4f1"/>
+                        </linearGradient>
+                        <linearGradient id="lago-4" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#087eaa"/>
+                            <stop offset="1" stop-color="#00bfff"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="360" rx="12" fill="url(#fundo-agua-4)"/>
+                    <path d="M98 264c95-56 195-56 298-14 113 47 206 51 306-18v128H98Z" fill="#75c56d"/>
+                    <path d="M85 276c110-27 207 3 302 25 112 27 213 16 328-23v82H85Z" fill="url(#lago-4)"/>
+                    <g fill="none" stroke="#1683a4" stroke-width="6" stroke-linecap="round">
+                        <path d="M144 230c-10-34 5-65 38-83m3 32c25-4 40-17 46-38"/>
+                        <path d="M144 230v42m41-125v39m46-77c-9-16-5-29 12-39m-12 39c17 2 28-6 33-22"/>
+                    </g>
+                    <g fill="#ffffff" stroke="#1683a4" stroke-width="5">
+                        <path d="M330 98h202c19 0 34 15 34 34 0 18-15 33-34 33H314c-20 0-36-16-36-36 0-19 16-35 36-35h16Z"/>
+                    </g>
+                    <g fill="none" stroke="#1683a4" stroke-width="5" stroke-linecap="round">
+                        <path d="M350 179c-29 22-22 48 6 48m26-48c-29 22-22 48 6 48m26-48c-29 22-22 48 6 48m26-48c-29 22-22 48 6 48"/>
+                        <path d="M532 177c34-32 75-63 118-70m-35 6 38-8-7 38"/>
+                    </g>
+                    <g fill="none" stroke="#1683a4" stroke-width="5" stroke-linecap="round">
+                        <path d="M242 104c-7-24 2-43 26-55m38 91c-5-18 3-34 21-43"/>
+                    </g>
+                    <g fill="#07536d" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">
+                        <text x="202" y="328">NASCENTE</text>
+                        <text x="433" y="328">LAGO</text>
+                        <text x="645" y="328">CHUVA</text>
+                    </g>
+                    <text x="400" y="346" fill="#07536d" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle">EVAPORAÇÃO • NUVENS • CHUVA • RIOS</text>
+                </svg>
+
+                <p>Apesar disso, o consumo excessivo e a poluição podem comprometer a disponibilidade de água limpa. Por isso, cuidar dos cursos d’água é tão importante quanto economizar em casa.</p>
+
+                <ul>
+                    <li><strong>Proteja nascentes:</strong> A vegetação ao redor ajuda a conservar a água e evitar erosões.</li>
+                    <li><strong>Separe o lixo:</strong> Materiais descartados corretamente não chegam aos rios e oceanos.</li>
+                    <li><strong>Denuncie o desperdício:</strong> Vazamentos e desperdícios visíveis podem ser comunicados aos responsáveis.</li>
+                </ul>
+
+                <p>Conhecer o ciclo da água nos lembra que todas as escolhas têm uma consequência — e que cuidar dela é cuidar do futuro.</p>
+
+                <div class="botoes">
+                    <button class="botao-acao" type="button">❤️ <span>0</span></button>
+                    <button class="botao-acao" type="button">👍 <span>0</span></button>
+                    <button class="botao-acao" type="button">💬 <span>0</span></button>
+                    <button class="botao-acao" type="button">🔖 <span>0</span></button>
+                </div>
             </article>
         </main>
 
@@ -122,15 +419,32 @@
         </footer>
     </body>
     <script>
-        const botao = document.querySelector("button");
-        botao.addEventListener("click", botaoClicado);
+        const botaoTema = document.getElementById("controle-tema");
+        const temaSalvo = localStorage.getItem("tema");
 
-        function botaoClicado() {
-           console.log("fui clicado");
-           let texto = botao.querySelector("span");
-           texto.textContent++;
-}
+        function aplicarTema(tema) {
+            const temaClaro = tema === "claro";
+            document.body.classList.toggle("tema-claro", temaClaro);
+            botaoTema.textContent = temaClaro ? "🌙 Modo escuro" : "☀️ Modo claro";
+            botaoTema.setAttribute("aria-label", temaClaro ? "Ativar modo escuro" : "Ativar modo claro");
+            localStorage.setItem("tema", tema);
         }
+
+        aplicarTema(temaSalvo || "escuro");
+
+        botaoTema.addEventListener("click", () => {
+            const novoTema = document.body.classList.contains("tema-claro") ? "escuro" : "claro";
+            aplicarTema(novoTema);
+        });
+
+        const botoes = document.querySelectorAll(".botao-acao");
+
+        botoes.forEach((botao) => {
+            botao.addEventListener("click", () => {
+                const texto = botao.querySelector("span");
+                texto.textContent = Number(texto.textContent) + 1;
+            });
+        });
     </script>
     </html>
 
